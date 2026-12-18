@@ -39,6 +39,18 @@ const WA = 'https://wa.me/918329706442?text=' +
   encodeURIComponent("Hi Dr Prerna, I’d like to enquire about an appointment at Body and Mind Physiotherapy.\n\nName:\nWhat I need help with:\nPreferred day/time:\nClinic or home visit:");
 document.querySelectorAll('.wa-link').forEach(a => a.href = WA);
 
+// Keep the public clinic fee in sync with the effective date used by the booking service.
+const clinicFeeDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+}).format(new Date());
+const clinicFee = clinicFeeDate >= '2027-01-01' ? 1000 : 800;
+const clinicFeeAmount = document.getElementById('clinic-fee-amount');
+const clinicFeeNote = document.getElementById('clinic-fee-note');
+if (clinicFeeAmount) clinicFeeAmount.textContent = '₹' + clinicFee.toLocaleString('en-IN');
+if (clinicFeeNote) clinicFeeNote.textContent = clinicFee === 800
+  ? 'for bookings made before 1 January 2027; ₹1,000 from 1 January 2027.'
+  : 'effective from 1 January 2027. Payment is due at the clinic.';
+
 // Patient testimonials supplied for the website.
 const TESTIMONIALS = [
   {
